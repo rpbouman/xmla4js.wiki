@@ -1,4 +1,3 @@
-## Introduction
 Xmla.js is simply a javascript library. All it takes to start using it, is to create a web page, and use a
 
 `<script>`
