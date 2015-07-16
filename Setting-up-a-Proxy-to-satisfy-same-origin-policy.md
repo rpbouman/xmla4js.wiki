@@ -17,46 +17,46 @@ It's most straightforward to set up a regular HTTP proxy. This simply passes htt
 
 In order to use this kind of setup, you'll need to install the proxy and proxy_http modules. On ubuntu, you can get them with:
 
-`$ sudo a2enmod proxy`
-`$ sudo a2enmod proxy_http`
+    $ sudo a2enmod proxy
+    $ sudo a2enmod proxy_http
    
 Here's a sample configuration file for Apache httpd:
-`#`
-`# make D:\Projects\xmla4js accessible from the webhost as http://webhost/xmla4js`
-`#`
-`Alias /xmla4js     "D:\Projects\xmla4js"`
+    #
+    # make D:\Projects\xmla4js accessible from the webhost as http://webhost/xmla4js
+    #
+    Alias /xmla4js     "D:\Projects\xmla4js"
 
-`#`
-`# cofigure access to the resources in the xmla4js home directory`
-`#`
-`<Directory "D:\Projects\xmla4js">`
-  `Options All`
-  `AllowOverride All`
-  `Order allow,deny`
-  `Allow from all`
-`</Directory>`
+    #
+    # cofigure access to the resources in the xmla4js home directory
+    #
+    <Directory "D:\Projects\xmla4js">
+      Options All
+      AllowOverride All
+      Order allow,deny
+      Allow from all
+    </Directory>
 
-`ProxyRequests Off`
+    ProxyRequests Off
 
-`#`
-`# set up access to the Palo XML/A server`
-`#`
-`<Location /palo>`
-  `ProxyPass http://localhost:4242/xmla/`
-  `ProxyPassReverse http://localhost:4242/xmla/`
-  `SetEnv proxy-chain-auth`
-`</Location>`
+    #
+    # set up access to the Palo XML/A server
+    #
+    <Location /palo>
+      ProxyPass http://localhost:4242/xmla/
+      ProxyPassReverse http://localhost:4242/xmla/
+      SetEnv proxy-chain-auth
+    </Location>
 
-`#`
-`# set up access to the Pentaho XML/A server`
-`#`
-`<Proxy /pentaho>`
-  `Order deny,allow`
-  `Allow from all`
-  `ProxyPass http://localhost:8080/pentaho`
-  `ProxyPassReverse http://localhost:8080/pentaho`
-  `SetEnv proxy-chain-auth`
-`</Proxy>`
+    #
+    # set up access to the Pentaho XML/A server
+    #
+    <Proxy /pentaho>
+      Order deny,allow
+      Allow from all
+      ProxyPass http://localhost:8080/pentaho
+      ProxyPassReverse http://localhost:8080/pentaho
+      SetEnv proxy-chain-auth
+    </Proxy>
 
 ## Setting up a AJP proxy to Tomcat
 While the regular HTTP proxy works just fine, there is a better option if you're XML/A server is running on Apache tomcat. Apache tomcat supperts the AJP protocol. This is a binary protocol which is more efficient than plain HTTP. 
@@ -64,10 +64,10 @@ While the regular HTTP proxy works just fine, there is a better option if you're
 (Tomcat is used by default server by the Pentaho BI Server, and it's also a common server to use for running Mondrian standalone.)
 
 To use AJP, you'll need to install the AJP proxy module:
-`$ sudo a2enmod proxy`
-`$ sudo a2enmod proxy_ajp`
+    $ sudo a2enmod proxy
+    $ sudo a2enmod proxy_ajp
 
 To setup the ajp proxy, refer to this example configuration:
 
-`    ProxyPass /pentaho ajp://localhost:8009/pentaho`
-    `ProxyPassReverse /pentaho ajp://localhost:8009/pentaho`
+    ProxyPass /pentaho ajp://localhost:8009/pentaho
+    ProxyPassReverse /pentaho ajp://localhost:8009/pentaho
