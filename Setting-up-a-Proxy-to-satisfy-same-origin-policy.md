@@ -21,6 +21,7 @@ In order to use this kind of setup, you'll need to install the proxy and proxy_h
     $ sudo a2enmod proxy_http
    
 Here's a sample configuration file for Apache httpd:
+
     #
     # make D:\Projects\xmla4js accessible from the webhost as http://webhost/xmla4js
     #
