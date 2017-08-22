@@ -1,7 +1,7 @@
 # How to configure apache httpd server to act as a proxy for an XML/A server.
 
 ## Introduction
-Xmla.js uses the XMLHttpRequest object to post SOAP requests and receive SOAP responses to a XML/A webservice. The XMLHttpRequest it is bound to the [http://en.wikipedia.org/wiki/Same_origin_policy same origin policy]. This means you can't use Xmla.js to do cross-domain requests.
+Xmla.js uses the XMLHttpRequest object to post SOAP requests and receive SOAP responses to a XML/A webservice. The XMLHttpRequest it is bound to the [same origin policy](http://en.wikipedia.org/wiki/Same_origin_policy). This means you can't use Xmla.js to do cross-domain requests.
 
 Effectively this means that webpages that want to use Xmla.js must reside on the same web server as where the XML/A webservice lives. Alternatively, the server where Xmla.js resides can define a proxy to one or more XML/A servers so that it appears as if they are hosted by the same server. 
 
